@@ -3,6 +3,7 @@ package com.DayspringRoyale.Model;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,13 +24,13 @@ public class School {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String name;
-	@OneToMany(mappedBy = "school")
+	@OneToMany(mappedBy = "school", fetch = FetchType.LAZY)
 	private List<Student> student;
-	@OneToMany(mappedBy = "school")
+	@OneToMany(mappedBy = "school", fetch = FetchType.LAZY)
 	private List<Staff> staff;
-	@OneToMany(mappedBy = "school")
+	@OneToMany(mappedBy = "school", fetch = FetchType.LAZY)
 	private List<Department> department;
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "announcement_id")
 	public Announcement announcement;
 	

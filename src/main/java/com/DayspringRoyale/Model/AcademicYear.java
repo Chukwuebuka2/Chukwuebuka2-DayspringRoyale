@@ -7,6 +7,7 @@ import java.util.List;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,7 +31,7 @@ public class AcademicYear {
 	private Integer endYear;
 	private LocalDate startdate;
 	private LocalDate enddate;
-	@OneToMany(mappedBy = "academicyear")
+	@OneToMany(mappedBy = "academicyear", fetch = FetchType.LAZY)
 	private List<Enrollment> enrollment; 
 	private boolean current;
 	@Enumerated(EnumType.STRING)

@@ -38,8 +38,8 @@ public class UserController {
 	}
 	
 	@PostMapping("/login")
-	public String login(@RequestBody User user) {
-		return  service.verify(user);
+	public String login(String username, String password) {
+		return  service.verify(username, password);
 	}
 
 

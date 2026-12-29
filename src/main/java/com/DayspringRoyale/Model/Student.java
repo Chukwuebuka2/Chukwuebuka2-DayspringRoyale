@@ -42,7 +42,7 @@ public class Student {
 	private Gender gender;
 	private String address;
 	private int phonenumber;
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/year")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
 	private LocalDate enrollmentDate;
 	@Enumerated(EnumType.STRING)
 	private StudentLevel level; 

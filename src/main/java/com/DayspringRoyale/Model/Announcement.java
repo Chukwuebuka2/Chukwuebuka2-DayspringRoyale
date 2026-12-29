@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,7 +24,7 @@ public class Announcement {
 	private String title;
 	private String decision;
 	private LocalDate date;
-	@OneToMany(mappedBy = "announcement")
+	@OneToMany(mappedBy = "announcement", fetch = FetchType.LAZY)
 	private List<School> school;
 	public int getId() {
 		return id;

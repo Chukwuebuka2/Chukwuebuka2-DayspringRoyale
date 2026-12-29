@@ -42,11 +42,12 @@ public class UserService {
 		}
 
 		private String generateUsername(String first, String last) {
-		    String base = (first + "." + last).toLowerCase().replaceAll("\\s+", "");
-		    String username = base;
+		    String name = (first + last).toLowerCase().replaceAll("\\s+", "");
+		    String domain =  "@DayspringRoyale.com";
+		    String username = name + domain;
 		    int count = 1;
 		    while (repo.existsByUsername(username)) {
-		        username = base + count++;
+		        username = name + count++ + domain;
 		    }
 		    return username;
 		}
@@ -56,7 +57,7 @@ public class UserService {
 		User user =new User();
 		String rawPassword = generatePassword();
 		user.setUsername(generateUsername(student.getFirstname(), student.getLastname()));
-		user.setPassword(encode.encode(rawPassword)); 
+		user.setPassword(encode.encode(rawPassword));
 		repo.save(user);
 		
 		return rawPassword;
@@ -72,15 +73,17 @@ public class UserService {
 		return rawPassword;
 	}
 
- public String verify(User user) {
+ public String verify(String username, String password) {
+	 
 	 Authentication authentication = authmanager
-			 .authenticate(new UsernamePasswordAuthenticationToken(user
-					 .getUsername(), user.getPassword()));
+			 .authenticate(new UsernamePasswordAuthenticationToken(
+					username, password));
 	 
 	 if (authentication.isAuthenticated())
-		 return jwtservice.generateToken(user.getUsername());
+		 return jwtservice.generateToken(username);
 	 else
 	 return "Failed";
  	}
+
 	
 }
