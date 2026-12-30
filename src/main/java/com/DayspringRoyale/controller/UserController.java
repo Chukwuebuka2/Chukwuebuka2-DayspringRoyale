@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.DayspringRoyale.Model.Staff;
 import com.DayspringRoyale.Model.Student;
 import com.DayspringRoyale.Model.SystemRole;
-import com.DayspringRoyale.Model.User;
 import com.DayspringRoyale.services.UserService;
 
 @CrossOrigin
@@ -24,6 +23,8 @@ public class UserController {
 	
 	@Autowired
 	private UserService service;
+	
+	public record LoginRequest(String username, String password) {}
 	
 	@PreAuthorize("hasRole('REGISTRY', 'SUPPORT_STAFF')")
 	@PostMapping("/register/student")
@@ -37,9 +38,10 @@ public class UserController {
 		service.addNewStaff(staff, role);
 	}
 	
+	@PreAuthorize("permitAll()")
 	@PostMapping("/login")
-	public String login(String username, String password) {
-		return  service.verify(username, password);
+	public String login(@RequestBody LoginRequest request) {
+		return  service.verify(request.username(), request.password());
 	}
 
 
