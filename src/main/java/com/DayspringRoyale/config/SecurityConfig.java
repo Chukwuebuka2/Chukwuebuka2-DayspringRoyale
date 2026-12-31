@@ -36,8 +36,6 @@ public class SecurityConfig {
 				.authorizeHttpRequests(request -> request
 						.requestMatchers("/api/login", "/api/apply").permitAll()
 						.anyRequest().authenticated())
-				.formLogin(Customizer.withDefaults())
-				.httpBasic(Customizer.withDefaults())
 				.sessionManagement(s -> s
 						.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
