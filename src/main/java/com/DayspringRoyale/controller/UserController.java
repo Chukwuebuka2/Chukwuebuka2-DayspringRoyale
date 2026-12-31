@@ -22,7 +22,7 @@ import com.DayspringRoyale.services.UserService;
 @CrossOrigin
 @RestController
 @RequestMapping("/api")
-@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN','REGISTRY', 'SUPPORT_STAFF')")
 public class UserController {
 	
 	@Autowired
@@ -30,13 +30,11 @@ public class UserController {
 	
 	public record LoginRequest(String username, String password) {}
 	
-	@PreAuthorize("hasRole('REGISTRY', 'SUPPORT_STAFF')")
 	@PostMapping("/register/student")
 	public void addNewStudent(@RequestBody Student student){
 		service.addNewStudent(student);
 	}
 	
-	@PreAuthorize("hasRole('REGISTRY', 'SUPPORT_STAFF')")
 	@PostMapping("/register/staff")
 	public void addNewStaff(@RequestBody Staff staff, Set<SystemRole> role) {
 		service.addNewStaff(staff, role);

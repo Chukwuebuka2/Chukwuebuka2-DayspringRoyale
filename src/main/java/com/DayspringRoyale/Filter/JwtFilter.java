@@ -31,6 +31,7 @@ public class JwtFilter extends OncePerRequestFilter{
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		String authHeader = request.getHeader("Authorization");
+		System.out.println(request.getRequestURI() + " header present: " + (authHeader != null));
 		String token = null;
 		String username = null;
 		
@@ -44,6 +45,8 @@ public class JwtFilter extends OncePerRequestFilter{
 			
 			UserDetails userDetails = context.getBean(MyUserDetailsServices
 					.class).loadUserByUsername(username);
+			
+			System.out.println("token valid: " + jwtservice.validateToken(token, userDetails));
 					
 			if(jwtservice.validateToken(token, userDetails)) {
 				UsernamePasswordAuthenticationToken authToken = 

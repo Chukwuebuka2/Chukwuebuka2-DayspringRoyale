@@ -21,6 +21,8 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JWTservice {
 	
+	
+	
 	private String secretKey = "";
 	
 	public JWTservice() {
@@ -42,7 +44,7 @@ public class JWTservice {
 				.add(claims)
 				.subject(username)
 				.issuedAt(new Date(System.currentTimeMillis()))
-				.expiration(new Date(System.currentTimeMillis() + 60 * 60 * 10))
+				.expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
 				.and()
 				.signWith(getKey())
 				.compact();
@@ -70,16 +72,13 @@ public class JWTservice {
 			.getPayload();
 	}
 	public boolean validateToken(String token, UserDetails userDetails) {
-		final String userName = extractUsername(token);
-		return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token));
+	    final String username = extractUsername(token);
+	    return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
 	}
-	
+
 	private boolean isTokenExpired(String token) {
-		return extractExpiration(token).before(new Date());
+	    return extractClaim(token, Claims::getExpiration).before(new Date());
 	}
 	
-	private Date extractExpiration(String token) {
-		return extractClaim(token, Claims::getExpiration);
-	}
 
 }
